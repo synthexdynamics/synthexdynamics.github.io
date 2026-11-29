@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synthex Dynamics | Autonomous Hardware & Deterministic Compute</title>
+  <style>
+    :root {
+      --bg-primary: #070b12;
+      --bg-secondary: #0d131f;
+      --bg-card: #111927;
+      --cyan: #00e5ff;
+      --amber: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 80% 15%, rgba(0, 229, 255, 0.08), transparent 35%),
+        linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--cyan);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-size: 0.85rem;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 6rem 1.5rem 5rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      background: rgba(0, 229, 255, 0.06);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.5rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      max-width: 880px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #030712;
+      font-weight: 700;
+      padding: 0.85rem 1.6rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.4);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      font-weight: 600;
+      padding: 0.85rem 1.6rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      color: var(--amber);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    .card-index {
+      font-family: monospace;
+      color: var(--cyan);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Verification Protocol */
+    .protocol-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .protocol-step h4 {
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .protocol-step p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 3rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .hero { padding-top: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <span>SYNTHEX DYNAMICS</span>
+      </div>
+      <nav>
+        <a href="#domains">Core Domains</a>
+        <a href="#verification">V&amp;V Standard</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="status-pill">
+        <span class="dot"></span>
+        Engineered. Verified. Documented.
+      </div>
+      <h1>Autonomous Hardware &amp; <span>Deterministic Compute</span> for High-Consequence Frontiers.</h1>
+      <p>
+        Synthex Dynamics is an applied research and systems engineering studio building fault-tolerant embedded architectures, multi-spectral edge intelligence, and mission-critical command software from first principles.
+      </p>
+      <div class="cta-group">
+        <a href="https://github.com/synthexdynamics" target="_blank" class="btn-primary">Explore GitHub R&amp;D</a>
+        <a href="https://www.youtube.com/@synthexdynamics" target="_blank" class="btn-secondary">Verification Archive</a>
+      </div>
+    </div>
+
+    <section id="domains">
+      <div class="section-label">01 // Capabilities</div>
+      <h2 class="section-title">Core Engineering Domains</h2>
+      <p class="section-desc">
+        We bridge physical machines and real-time computation across terrestrial, aerial, and orbital operational envelopes.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-index">[SYS-01]</div>
+          <h3>Autonomous Systems &amp; Robotics</h3>
+          <p>Real-time guidance, navigation, multi-sensor fusion, and closed-loop physical control for unmanned platforms.</p>
+        </div>
+        <div class="card">
+          <div class="card-index">[SYS-02]</div>
+          <h3>Deterministic Embedded &amp; Avionics</h3>
+          <p>Fault-tolerant hardware design, low-latency firmware, RF/telemetry links, and environment-hardened compute nodes.</p>
+        </div>
+        <div class="card">
+          <div class="card-index">[SYS-03]</div>
+          <h3>Edge Intelligence &amp; Perception</h3>
+          <p>Multi-spectral (RGB/Thermal) vision pipelines and hardware-accelerated neural inference with zero cloud dependency.</p>
+        </div>
+        <div class="card">
+          <div class="card-index">[SYS-04]</div>
+          <h3>Command, Control &amp; Telemetry</h3>
+          <p>Distributed mission software, real-time telemetry synthesis, and verifiable digital twins for multi-node fleets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="verification">
+      <div class="section-label">02 // Engineering Rigor</div>
+      <h2 class="section-title">Verification &amp; Validation (V&amp;V) Standard</h2>
+      <p class="section-desc">
+        Every architecture engineered at Synthex Dynamics undergoes empirical benchmarking before deployment.
+      </p>
+      <div class="protocol-box">
+        <div class="protocol-step">
+          <h4>01. First-Principles Architecture</h4>
+          <p>Complete electrical interface specifications, deterministic state machines, and system block diagrams.</p>
+        </div>
+        <div class="protocol-step">
+          <h4>02. Hardware-in-the-Loop (HIL)</h4>
+          <p>Physical stress testing, thermal/power envelope profiling, and sub-millisecond telemetry latency logs.</p>
+        </div>
+        <div class="protocol-step">
+          <h4>03. Reproducible Documentation</h4>
+          <p>Version-controlled source repositories, benchmark tables, and empirical video verification records.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-label">03 // Correspondence</div>
+      <h2 class="section-title">Initiate Engineering Inquiry</h2>
+      <p class="section-desc">
+        For research collaborations, custom autonomous architectures, or technical briefings, contact our headquarters directly.
+      </p>
+      <div class="cta-group">
+        <a href="mailto:synthexdynamics.hq@gmail.com" class="btn-primary">synthexdynamics.hq@gmail.com</a>
+        <a href="https://www.linkedin.com/company/synthex-dynamics" target="_blank" class="btn-secondary">LinkedIn Corporate Page</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>SYNTHEX DYNAMICS</strong>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Applied Research &amp; Systems Engineering</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/synthexdynamics" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/company/synthex-dynamics" target="_blank">LinkedIn</a>
+        <a href="https://www.youtube.com/@synthexdynamics" target="_blank">YouTube</a>
+        <a href="https://x.com/synthexdynamics" target="_blank">X (@synthexdynamics)</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
