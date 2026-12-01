@@ -54,7 +54,6 @@
       padding: 0 24px;
     }
 
-    /* Subtle Technical Blueprint Grid Background */
     .blueprint-bg {
       background-color: #ffffff;
       background-image:
@@ -91,19 +90,11 @@
       color: var(--brand-navy);
     }
 
-    /* Original Official SD Monogram Badge */
-    .brand-logo {
-      width: 36px;
-      height: 36px;
+    .brand-logo-img {
+      width: 38px;
+      height: 38px;
       border-radius: 6px;
-      background: #0b192c;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      object-fit: cover;
       border: 1px solid #1e3a8a;
       box-shadow: 0 3px 8px rgba(11, 25, 44, 0.16);
     }
@@ -745,9 +736,7 @@
       color: var(--brand-blue);
     }
 
-    /* ==========================================
-       SYNTHEX DYNAMICS CORPORATE CHATBOT WIDGET
-       ========================================== */
+    /* Corporate Assistant Chatbot Widget */
     .sd-chat-launcher {
       position: fixed;
       bottom: 22px;
@@ -760,7 +749,7 @@
       color: #ffffff;
       border: 1px solid #1e3a8a;
       border-radius: 999px;
-      padding: 12px 18px;
+      padding: 10px 18px 10px 12px;
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
@@ -808,18 +797,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .sd-chat-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      background: #1e3a8a;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.76rem;
     }
 
     .sd-chat-title strong {
@@ -985,7 +962,7 @@
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <span class="brand-logo">SD</span>
+        <img src="logo.png" alt="Synthex Dynamics" class="brand-logo-img" />
         <span>Synthex Dynamics</span>
       </a>
 
@@ -1445,14 +1422,14 @@
 
   <!-- Corporate Assistant Chatbot Widget -->
   <button class="sd-chat-launcher" id="chatLauncher" aria-label="Open Synthex Dynamics Assistant">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#1d4ed8;font-weight:800;font-size:0.7rem;">SD</span>
+    <img src="logo.png" alt="SD" style="width:24px;height:24px;border-radius:4px;object-fit:cover;" />
     <span>Ask Synthex AI</span>
   </button>
 
   <div class="sd-chat-window" id="chatWindow">
     <div class="sd-chat-head">
       <div class="sd-chat-title">
-        <span class="sd-chat-badge">SD</span>
+        <img src="logo.png" alt="SD" style="width:30px;height:30px;border-radius:6px;object-fit:cover;" />
         <div>
           <strong>Synthex Dynamics Assistant</strong>
           <span>Corporate &amp; Engineering Desk</span>
@@ -1462,7 +1439,7 @@
     </div>
 
     <div class="sd-chat-body" id="chatBody">
-      <div class="sd-msg bot">Welcome to Synthex Dynamics. How can our engineering desk assist you today? You can ask about our four divisions, custom project builds, or corporate partnerships.</div>
+      <div class="sd-msg bot">Welcome to Synthex Dynamics. How can our engineering desk assist you today? You can ask about our four divisions, custom engineering builds, or corporate partnerships.</div>
     </div>
 
     <div class="sd-quick-chips">
@@ -1479,7 +1456,6 @@
   </div>
 
   <script>
-    // Mobile Menu Toggle
     const menuBtn = document.getElementById('menuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
 
@@ -1491,7 +1467,6 @@
       mobileDrawer.classList.remove('open');
     }
 
-    // Interactive Capabilities Tabs
     function switchTab(index) {
       const buttons = document.querySelectorAll('.tab-btn');
       const panels = document.querySelectorAll('.explorer-panel');
@@ -1505,7 +1480,6 @@
       });
     }
 
-    // Corporate Assistant Chatbot Logic
     const chatLauncher = document.getElementById('chatLauncher');
     const chatWindow = document.getElementById('chatWindow');
     const chatClose = document.getElementById('chatClose');
@@ -1545,7 +1519,7 @@
 
       if (q.includes('project') || q.includes('build') || q.includes('hire') || q.includes('quote') || q.includes('service') || q.includes('collaborat')) {
         return {
-          text: 'Synthex Dynamics partners with enterprises, startups, and R&D teams for custom software platforms, applied AI/computer vision, embedded hardware, and autonomous prototypes.\n\nSend your project scope directly to our central engineering desk:',
+          text: 'Synthex Dynamics partners with enterprises, startups, and engineering teams for custom software platforms, applied AI/computer vision, embedded hardware, and autonomous prototypes.\n\nSend your project scope directly to our central engineering desk:',
           mail: true
         };
       }
@@ -1572,7 +1546,7 @@
       }
 
       return {
-        text: 'Thank you for reaching out to Synthex Dynamics. For technical inquiries, custom systems engineering, or strategic partnerships, please connect directly with our headquarters.',
+        text: 'Thank you for reaching out to Synthex Dynamics. For technical inquiries, custom engineering builds, or strategic partnerships, please connect directly with our headquarters.',
         mail: true
       };
     }
